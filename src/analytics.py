@@ -65,3 +65,7 @@ def calculate_base_100(prices):
 
 def calculate_relative_performance(instrument_return, benchmark_return):
     return instrument_return - benchmark_return
+
+
+def calculate_price_change(prices):
+    return float(prices[-1]["close"]) - float(prices[0]["close"])

@@ -44,3 +44,10 @@ def test_period_return_zero():
 
 def test_relative_performance():
     assert calculate_relative_performance(6, 2) == 4
+
+
+def test_price_change():
+    from analytics import calculate_price_change
+
+    prices = [{"close": 100}, {"close": 115}]
+    assert calculate_price_change(prices) == 15
