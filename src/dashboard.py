@@ -4,9 +4,29 @@ import plotly.graph_objects as go
 from main import build_market_snapshot
 
 
+
 def build_information(snapshot):
     """Student 2: context and the three performance values."""
-    return html.Div("Context and performance: to do")
+    instrument = snapshot["instrument"]
+    benchmark = snapshot["benchmark"]
+
+    if snapshot["access_mode"] == "APPROVED_SAMPLE":
+        provider = "Bloomberg stage (APPROVED_SAMPLE)"
+    else:
+        provider = snapshot["provider"].capitalize()
+
+    return html.Div(
+        [
+            html.P(f"Provider: {provider}"),
+            html.P(f"Instrument: {instrument['ticker']} - {instrument['name']}"),
+            html.P(f"Benchmark: {benchmark['ticker']} - {benchmark['name']}"),
+            html.P(f"Lookback: {snapshot['lookback']} | Interval: {snapshot['interval']}"),
+            html.H3("Performance"),
+            html.P(f"{instrument['ticker']} return: {snapshot['instrument_return']:+.2f}%"),
+            html.P(f"{benchmark['ticker']} return: {snapshot['benchmark_return']:+.2f}%"),
+            html.P(f"Relative performance: {snapshot['relative_performance']:+.2f} pts"),
+        ]
+    )
 
 
 def build_figure(snapshot):
