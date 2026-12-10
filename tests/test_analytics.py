@@ -51,3 +51,10 @@ def test_price_change():
 
     prices = [{"close": 100}, {"close": 115}]
     assert calculate_price_change(prices) == 15
+
+
+def test_price_change_empty():
+    from analytics import calculate_price_change
+
+    with pytest.raises(ValueError):
+        calculate_price_change([])
