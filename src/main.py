@@ -44,10 +44,6 @@ def get_last_date(prices):
 def filter_prices(prices, ticker):
     return [row for row in prices if row["ticker"] == ticker]
 
-def get_first_close():
-    with open(DATA_DIR / "prices.csv", encoding="utf-8") as file:
-        prices= list(csv.DictReader(file))    
-        print(float(prices[0]["close"]))
 
 
 
@@ -93,11 +89,21 @@ def build_market_snapshot(provider=PROVIDER, lookback=LOOKBACK, interval=INTERVA
     instrument_return = calculate_period_return(instrument_prices)
     benchmark_return = calculate_period_return(benchmark_prices)
 
+    if provider == "bloomberg":
+        if access_mode == "APPROVED_SAMPLE":
+            provider_name = "Bloomberg stage - APPROVED_SAMPLE"
+        else:
+            provider_name = f"Bloomberg - {access_mode}"
+    elif provider == "yahoo":
+        provider_name = "Yahoo Finance via yfinance"
+    else:
+        provider_name = "CSV"
+
     return {
-        "provider": provider,
+        "provider": provider_name,
         "access_mode": access_mode,
-        "lookback": lookback,
-        "interval": interval,
+        "lookback": LOOKBACK_LABEL if lookback == "1mo" else lookback,
+        "interval": INTERVAL_LABEL if interval == "1d" else interval,
         "instrument": instrument,
         "benchmark": benchmark,
         "instrument_prices": instrument_prices,
@@ -125,10 +131,7 @@ def main():
     print("=== MarketPulse ===")
     print()
     print("Provider")
-    if snapshot["access_mode"] == "APPROVED_SAMPLE":
-        print("Bloomberg stage")
-    else:
-        print(snapshot["provider"].capitalize())
+    print(snapshot["provider"])
     if snapshot["access_mode"]:
         print()
         print("Access mode")
