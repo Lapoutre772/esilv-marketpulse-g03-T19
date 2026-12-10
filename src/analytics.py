@@ -68,4 +68,6 @@ def calculate_relative_performance(instrument_return, benchmark_return):
 
 
 def calculate_price_change(prices):
+    if not prices:
+        raise ValueError("Empty price series")
     return float(prices[-1]["close"]) - float(prices[0]["close"])
