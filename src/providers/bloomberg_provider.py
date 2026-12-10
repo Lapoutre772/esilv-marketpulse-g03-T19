@@ -3,6 +3,7 @@
 The keys read here (observation_date, close_value, ...) are teaching wrapper
 keys from the course fixture. They are not Bloomberg field mnemonics.
 """
+
 import json
 from pathlib import Path
 
@@ -31,15 +32,17 @@ def normalize_bloomberg_history(raw_data, canonical_ticker):
     """Normalization boundary: turn a raw series into canonical rows."""
     result = []
     for observation in raw_data["observations"]:
-        result.append({
-            "date": observation["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(observation["open_value"]),
-            "high": float(observation["high_value"]),
-            "low": float(observation["low_value"]),
-            "close": float(observation["close_value"]),
-            "volume": int(observation["volume_value"]),
-        })
+        result.append(
+            {
+                "date": observation["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(observation["open_value"]),
+                "high": float(observation["high_value"]),
+                "low": float(observation["low_value"]),
+                "close": float(observation["close_value"]),
+                "volume": int(observation["volume_value"]),
+            }
+        )
 
     return sorted(result, key=lambda r: r["date"])
 

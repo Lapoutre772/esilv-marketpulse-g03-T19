@@ -1,7 +1,7 @@
-from pathlib import Path
 import csv
 import json
 import sys
+from pathlib import Path
 
 # Allow "python src/main.py" as well as "python -m src.main".
 if __package__ in (None, ""):
@@ -9,9 +9,9 @@ if __package__ in (None, ""):
 
 from src.analytics import (
     align_series,
-    calculate_period_return,
     calculate_base_100,
-    calculate_relative_performance
+    calculate_period_return,
+    calculate_relative_performance,
 )
 from src.providers.bloomberg_provider import ACCESS_MODE, fetch_bloomberg_prices
 from src.providers.yahoo_provider import fetch_yahoo_prices
@@ -34,8 +34,10 @@ def load_prices():
     with open(DATA_DIR / "prices.csv", encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
+
 def get_first_date(prices):
     return prices[0]["date"]
+
 
 def get_last_date(prices):
     return prices[-1]["date"]
@@ -43,12 +45,6 @@ def get_last_date(prices):
 
 def filter_prices(prices, ticker):
     return [row for row in prices if row["ticker"] == ticker]
-
-
-
-
-
-
 
 
 PROVIDER = "bloomberg"
@@ -79,10 +75,7 @@ def build_market_snapshot(provider=PROVIDER, lookback=LOOKBACK, interval=INTERVA
     else:
         raise ValueError(f"Unknown provider: {provider}")
 
-    instrument_prices, benchmark_prices = align_series(
-        instrument_prices,
-        benchmark_prices
-    )
+    instrument_prices, benchmark_prices = align_series(instrument_prices, benchmark_prices)
     if not instrument_prices:
         raise RuntimeError("No common dates between instrument and benchmark")
 
@@ -110,9 +103,7 @@ def build_market_snapshot(provider=PROVIDER, lookback=LOOKBACK, interval=INTERVA
         "benchmark_prices": benchmark_prices,
         "instrument_return": instrument_return,
         "benchmark_return": benchmark_return,
-        "relative_performance": calculate_relative_performance(
-            instrument_return, benchmark_return
-        ),
+        "relative_performance": calculate_relative_performance(instrument_return, benchmark_return),
         "instrument_base_100": calculate_base_100(instrument_prices),
         "benchmark_base_100": calculate_base_100(benchmark_prices),
     }
@@ -155,8 +146,14 @@ def main():
     print(f"Benchmark Observations : {benchmark['ticker']}: {len(benchmark_prices)}")
     print()
     print("==Observation dates==")
-    print(f"{instrument['ticker']}: {get_first_date(instrument_prices)} -> {get_last_date(instrument_prices)}")
-    print(f"{benchmark['ticker']}: {get_first_date(benchmark_prices)} -> {get_last_date(benchmark_prices)}")
+    print(
+        f"{instrument['ticker']}: {get_first_date(instrument_prices)} -> "
+        f"{get_last_date(instrument_prices)}"
+    )
+    print(
+        f"{benchmark['ticker']}: {get_first_date(benchmark_prices)} -> "
+        f"{get_last_date(benchmark_prices)}"
+    )
 
     print()
     print("=== Comparison ===")
@@ -167,8 +164,14 @@ def main():
 
     print()
     print("=== Base 100 ===")
-    print(f"{instrument['ticker']}: {instrument_base[0]['value']:.2f} -> {instrument_base[-1]['value']:.2f}")
-    print(f"{benchmark['ticker']}: {benchmark_base[0]['value']:.2f} -> {benchmark_base[-1]['value']:.2f}")
+    print(
+        f"{instrument['ticker']}: {instrument_base[0]['value']:.2f} -> "
+        f"{instrument_base[-1]['value']:.2f}"
+    )
+    print(
+        f"{benchmark['ticker']}: {benchmark_base[0]['value']:.2f} -> "
+        f"{benchmark_base[-1]['value']:.2f}"
+    )
 
 
 if __name__ == "__main__":
