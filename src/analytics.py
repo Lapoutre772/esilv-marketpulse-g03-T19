@@ -1,5 +1,6 @@
 """MarketPulse analytics: pure functions for comparison (TD07)."""
 
+
 def index_by_date(prices):
     indexed = {}
     for row in prices:
@@ -32,9 +33,6 @@ def align_series(instrument_prices, benchmark_prices):
     return aligned_instrument, aligned_benchmark
 
 
-
-
-
 def calculate_period_return(prices):
     if not prices:
         raise ValueError("Cannot compute a return on an empty series")
@@ -43,7 +41,6 @@ def calculate_period_return(prices):
     if first_close == 0.0:
         raise ValueError("First close is zero: return is undefined")
     return ((last_close / first_close) - 1.0) * 100.0
-
 
 
 def calculate_base_100(prices):
@@ -61,14 +58,9 @@ def calculate_base_100(prices):
         current_close = float(row["close"])
         value = (current_close / first_close) * 100
 
-        result.append({
-            "date": row["date"],
-            "ticker": row["ticker"],
-            "value": value
-        })
+        result.append({"date": row["date"], "ticker": row["ticker"], "value": value})
 
     return result
-
 
 
 def calculate_relative_performance(instrument_return, benchmark_return):

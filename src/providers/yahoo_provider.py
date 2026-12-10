@@ -26,14 +26,16 @@ def fetch_yahoo_prices(canonical_ticker, lookback="1mo", interval="1d"):
 
     result = []
     for date, row in data.iterrows():
-        result.append({
-            "date": date.strftime("%Y-%m-%d"),
-            "ticker": canonical_ticker,
-            "open": float(row["Open"]),
-            "high": float(row["High"]),
-            "low": float(row["Low"]),
-            "close": float(row["Close"]),
-            "volume": int(row["Volume"]),
-        })
+        result.append(
+            {
+                "date": date.strftime("%Y-%m-%d"),
+                "ticker": canonical_ticker,
+                "open": float(row["Open"]),
+                "high": float(row["High"]),
+                "low": float(row["Low"]),
+                "close": float(row["Close"]),
+                "volume": int(row["Volume"]),
+            }
+        )
 
     return sorted(result, key=lambda r: r["date"])
